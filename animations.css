@@ -1,0 +1,603 @@
+/* ========================================
+   iOS-Style Animations & Micro-interactions
+   ======================================== */
+
+/* Smooth page load */
+.auth-page,
+body {
+    animation: smoothFadeIn 0.6s var(--ease-out-expo);
+}
+
+@keyframes smoothFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card entrance animation */
+.auth-card {
+    animation: cardSlideUp 0.7s var(--ease-out-back);
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Button press effect - iOS haptic feel */
+.btn-primary,
+.btn-secondary,
+.send-btn,
+.btn-approve,
+.btn-reject {
+    transition: transform 0.15s var(--ease-out-expo),
+        box-shadow 0.3s var(--ease-out-expo),
+        background 0.3s var(--ease-out-expo);
+    will-change: transform;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.send-btn:active,
+.btn-approve:active,
+.btn-reject:active {
+    transform: scale(0.96) !important;
+    transition: transform 0.1s ease;
+}
+
+/* Smooth hover lift */
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: var(--shadow-glow), 0 10px 40px rgba(0, 212, 255, 0.3);
+}
+
+/* Input focus animations */
+.input-wrapper input,
+.otp-input,
+.search-container input {
+    transition: border-color 0.3s var(--ease-out-expo),
+        box-shadow 0.3s var(--ease-out-expo),
+        transform 0.2s var(--ease-out-expo);
+}
+
+.input-wrapper input:focus,
+.otp-input:focus,
+.search-container input:focus {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.15);
+}
+
+/* Role card selection animation */
+.role-card {
+    transition: all 0.4s var(--ease-out-back);
+}
+
+.role-card:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.role-card:active {
+    transform: scale(0.98);
+}
+
+.role-card:has(input:checked) {
+    animation: selectPop 0.4s var(--ease-out-back);
+}
+
+@keyframes selectPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Check mark animation */
+.role-check {
+    transition: opacity 0.3s var(--ease-out-expo),
+        transform 0.4s var(--ease-out-back);
+}
+
+.role-card input:checked~.role-check {
+    animation: checkBounce 0.5s var(--ease-out-back);
+}
+
+@keyframes checkBounce {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+
+    60% {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* OTP input fill animation */
+.otp-input.filled {
+    animation: otpFill 0.3s var(--ease-out-back);
+}
+
+@keyframes otpFill {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Step indicator transitions */
+.step {
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.step-num {
+    transition: all 0.4s var(--ease-out-back);
+}
+
+.step.active .step-num {
+    animation: stepActivate 0.5s var(--ease-out-back);
+}
+
+@keyframes stepActivate {
+    0% {
+        transform: scale(0.8);
+    }
+
+    60% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.step.completed .step-num {
+    animation: stepComplete 0.4s var(--ease-out-expo);
+}
+
+@keyframes stepComplete {
+    0% {
+        background: var(--accent-gradient);
+    }
+
+    100% {
+        background: var(--success);
+    }
+}
+
+/* Modal animations - iOS style */
+.modal-overlay {
+    transition: opacity 0.3s var(--ease-out-expo),
+        visibility 0.3s var(--ease-out-expo),
+        backdrop-filter 0.3s var(--ease-out-expo);
+}
+
+.modal-content {
+    transition: transform 0.4s var(--ease-out-back),
+        opacity 0.3s var(--ease-out-expo);
+}
+
+.modal-overlay.active .modal-content {
+    animation: modalSpring 0.5s var(--ease-out-back);
+}
+
+@keyframes modalSpring {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Message panel slide up */
+.message-panel {
+    transition: transform 0.5s var(--ease-out-back);
+}
+
+.message-panel.active {
+    animation: panelSlideUp 0.5s var(--ease-out-back);
+}
+
+@keyframes panelSlideUp {
+    from {
+        transform: translateY(100%) scale(0.95);
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Message bubble animations */
+.message-bubble {
+    animation: messagePop 0.4s var(--ease-out-back);
+}
+
+@keyframes messagePop {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Toast notification */
+.toast {
+    transition: transform 0.5s var(--ease-out-back),
+        opacity 0.3s var(--ease-out-expo);
+}
+
+.toast.active {
+    animation: toastBounce 0.6s var(--ease-out-back);
+}
+
+@keyframes toastBounce {
+    0% {
+        transform: translateX(-50%) translateY(100px) scale(0.8);
+    }
+
+    60% {
+        transform: translateX(-50%) translateY(-10px) scale(1.02);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+/* User menu dropdown */
+.user-dropdown {
+    transition: opacity 0.3s var(--ease-out-expo),
+        visibility 0.3s var(--ease-out-expo),
+        transform 0.4s var(--ease-out-back);
+}
+
+.user-menu-wrapper:hover .user-dropdown {
+    animation: dropdownSlide 0.4s var(--ease-out-back);
+}
+
+@keyframes dropdownSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* User list items */
+.user-item {
+    transition: all 0.3s var(--ease-out-expo);
+}
+
+.user-item:hover {
+    transform: translateX(4px);
+}
+
+.user-item:active {
+    transform: scale(0.98);
+}
+
+/* Application card hover */
+.application-card {
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.application-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Stat cards */
+.stat-card {
+    transition: all 0.4s var(--ease-out-back);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Theme toggle rotation */
+.theme-toggle {
+    transition: all 0.4s var(--ease-out-back);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Success/pending icons */
+.success-icon {
+    animation: successBurst 0.6s var(--ease-out-back);
+}
+
+@keyframes successBurst {
+    0% {
+        transform: scale(0) rotate(-180deg);
+    }
+
+    60% {
+        transform: scale(1.2) rotate(20deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.pending-icon {
+    animation: pendingPulse 2s ease-in-out infinite;
+}
+
+@keyframes pendingPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* Profile avatar bounce */
+.profile-avatar {
+    animation: avatarBounce 0.6s var(--ease-out-back);
+}
+
+@keyframes avatarBounce {
+    0% {
+        transform: scale(0);
+    }
+
+    60% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Encryption badge shimmer */
+.encryption-badge {
+    position: relative;
+    overflow: hidden;
+}
+
+.encryption-badge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    50%,
+    100% {
+        left: 100%;
+    }
+}
+
+/* Smooth scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* Password strength bar animation */
+.strength-bar span {
+    transition: width 0.5s var(--ease-out-expo),
+        background 0.3s var(--ease-out-expo);
+}
+
+/* Toggle switch animation */
+.toggle-slider::before {
+    transition: transform 0.3s var(--ease-out-back),
+        background 0.3s var(--ease-out-expo);
+}
+
+/* Loading spinner for buttons */
+.btn-primary.loading span,
+.btn-secondary.loading span {
+    opacity: 0;
+}
+
+.btn-primary.loading::after,
+.btn-secondary.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Ripple effect on click */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.8s;
+}
+
+.ripple:active::after {
+    transform: scale(0);
+    opacity: 1;
+    transition: 0s;
+}
+
+/* Floating animation for hint text */
+.hint-text {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Logo pulse */
+.logo-icon svg {
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+    }
+}
+
+/* Stagger animation for user list */
+.user-item {
+    animation: staggerFade 0.4s var(--ease-out-expo) backwards;
+}
+
+.user-item:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.user-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.user-item:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.user-item:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.user-item:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.user-item:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.user-item:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.user-item:nth-child(8) {
+    animation-delay: 0.4s;
+}
+
+@keyframes staggerFade {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
